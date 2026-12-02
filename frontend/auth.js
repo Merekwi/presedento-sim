@@ -31,7 +31,7 @@
     if (gate) return gate;
     gate = document.createElement("div");
     gate.id = "presidentialAuthGate";
-    gate.innerHTML = '<div class="auth-card"><div class="auth-mark">PRESIDENTIAL SIMULATOR · SECURE ACCESS</div><h2>Вход в государственный кабинет</h2><p>Авторизуйтесь через Telegram-бот Nettle Group. Новый бот создавать не нужно.</p><div class="auth-status" id="presidentialAuthStatus">Проверяем сессию…</div><button id="presidentialLoginButton" type="button">Войти через Telegram</button></div>';
+    gate.innerHTML = '<div class="auth-card"><div class="auth-mark">PRESIDENTIAL SIMULATOR · SECURE ACCESS</div><h2>Вход в государственный кабинет</h2><p>Войдите через Telegram или Google в NettleGroup Verify.</p><div class="auth-status" id="presidentialAuthStatus">Проверяем сессию…</div><button id="presidentialLoginButton" type="button">Войти через Telegram</button></div>';
     document.body.appendChild(gate);
     gate.querySelector("button").addEventListener("click", startLogin);
     return gate;
@@ -40,7 +40,7 @@
     document.body.classList.remove("presidential-authenticated");
     ensureGate();
     const label = document.getElementById("presidentialAuthStatus");
-    label.textContent = message || "Для продолжения требуется вход через Telegram.";
+    label.textContent = message || "Для продолжения требуется авторизация через NettleGroup Verify.";
     label.classList.toggle("auth-error", error);
     document.getElementById("presidentialLoginButton").disabled = false;
   }
@@ -72,7 +72,7 @@
       if (response.status === 401 && options.noAuth !== true) {
         token = "";
         sessionStorage.removeItem(TOKEN_KEY);
-        showGate("Сессия истекла. Войдите через Telegram повторно.");
+        showGate("Сессия истекла. Войдите повторно через Telegram или Google.");
       }
       throw new Error(data.error || ("HTTP " + response.status));
     }
@@ -144,7 +144,7 @@
     ensureGate();
     try {
       await exchangeFromHash();
-      if (!token) throw new Error("Пожалуйста, войдите через Telegram.");
+      if (!token) throw new Error("Пожалуйста, войдите через NettleGroup Verify.");
       const data = await request("/api/presidential/me");
       currentUser = data.user;
       document.body.classList.add("presidential-authenticated");
